@@ -1,0 +1,338 @@
+.home-page {
+  display: grid;
+  gap: 36px;
+  width: 100%;
+}
+
+.hero-panel {
+  width: 100%;
+  padding: 60px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  gap: 60px;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(248, 250, 255, 0.9) 100%
+  );
+  border: 1px solid rgba(79, 120, 255, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 14px 40px rgba(16, 35, 63, 0.08);
+}
+
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -15%;
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, rgba(79, 120, 255, 0.1), transparent 68%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-illustration {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  filter: drop-shadow(0 20px 40px rgba(79, 120, 255, 0.15));
+}
+
+/* .chat-bubble {
+  animation: float 1s ease-in-out infinite;
+} */
+
+.chat-bubble-1 {
+  animation-delay: 0s;
+}
+
+.chat-bubble-2 {
+  animation-delay: 1.5s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.hero-panel h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 34vw, 3.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  font-weight: 900;
+  color: #10233f;
+  max-width: 10ch;
+}
+
+.hero-copy {
+  max-width: 60ch;
+  margin: 25px 0 0;
+  color: rgba(16, 35, 63, 0.75);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.hero-note {
+  max-width: 56ch;
+  margin: 16px 0 0;
+  color: rgba(16, 35, 63, 0.65);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.intro-panel {
+  display: grid;
+  gap: 16px;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid rgba(79, 120, 255, 0.08);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 32px rgba(16, 35, 63, 0.06);
+}
+
+.intro-panel h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  line-height: 1.15;
+  color: #10233f;
+}
+
+.intro-panel p {
+  margin: 0;
+  max-width: 70ch;
+  color: rgba(16, 35, 63, 0.72);
+  line-height: 1.7;
+  font-size: 1.01rem;
+}
+
+.situations-section {
+  display: grid;
+  gap: 24px;
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.section-heading {
+  display: grid;
+  gap: 10px;
+}
+
+.situations-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.difficulty-filter {
+  display: grid;
+  gap: 8px;
+  min-width: 180px;
+  color: rgba(16, 35, 63, 0.72);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.difficulty-filter select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(79, 120, 255, 0.16);
+  background: rgba(255, 255, 255, 0.96);
+  color: #10233f;
+  font: inherit;
+}
+
+.difficulty-filter select:focus {
+  outline: 2px solid rgba(79, 120, 255, 0.22);
+  outline-offset: 2px;
+}
+
+.empty-filter-state {
+  margin: 0;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px dashed rgba(79, 120, 255, 0.18);
+  color: rgba(16, 35, 63, 0.68);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  line-height: 1.15;
+  color: #10233f;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.situation-card {
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(79, 120, 255, 0.08);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(248, 250, 255, 0.82) 100%
+  );
+  box-shadow: 0 4px 16px rgba(16, 35, 63, 0.04);
+  transition: all 0.1s ease;
+}
+
+.situation-card:hover {
+  border-color: rgba(79, 120, 255, 0.2);
+  box-shadow: 0 12px 40px rgba(16, 35, 63, 0.12);
+  transform: translateY(-4px);
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.difficulty-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(79, 120, 255, 0.12);
+  color: #3d63e6;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.situation-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #10233f;
+}
+
+.situation-description {
+  margin: 0;
+  color: rgba(16, 35, 63, 0.7);
+  line-height: 1.7;
+  font-size: 0.98rem;
+}
+
+.start-button {
+  justify-self: start;
+  border: 1px solid rgba(79, 120, 255, 0.2);
+  border-radius: 10px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #10233f 0%, #1a3456 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(79, 120, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.start-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1a3456 0%, #0f1d33 100%);
+  border-color: rgba(79, 120, 255, 0.4);
+  box-shadow: 0 12px 28px rgba(79, 120, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.start-button:disabled {
+  background: rgba(79, 120, 255, 0.1);
+  color: rgba(16, 35, 63, 0.5);
+  cursor: not-allowed;
+  box-shadow: none;
+  border-color: rgba(79, 120, 255, 0.1);
+}
+
+.start-button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .home-page {
+    gap: 24px;
+  }
+
+  .hero-panel {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 36px 20px;
+    border-radius: 24px;
+  }
+
+  .situations-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .difficulty-filter {
+    min-width: 0;
+  }
+
+  .hero-panel h1 {
+    max-width: 100%;
+    font-size: clamp(2.2rem, 8vw, 3rem);
+  }
+
+  .hero-visual {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .hero-illustration {
+    max-width: 100%;
+  }
+
+  .intro-panel,
+  .situations-section {
+    padding-inline: 20px;
+  }
+
+  .content-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .situation-card {
+    padding: 22px;
+  }
+}
